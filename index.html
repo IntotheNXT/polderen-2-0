@@ -403,6 +403,21 @@
       box-shadow:0 10px 30px rgba(21,32,43,.04);
       border-radius:var(--radius);
     }
+
+    .movement-visual{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin:28px 0 42px;
+      overflow:hidden;
+    }
+    .movement-visual img{
+      display:block;
+      width:auto;
+      max-width:100%;
+      max-height:480px;
+      object-fit:contain;
+    }
     .person-card:before{
       content:"";
       display:block;
@@ -528,6 +543,7 @@
       .nav-links a:not(.button){display:none}
       .hero-copy,.story{grid-template-columns:1fr;gap:32px}
       .movement{grid-template-columns:1fr}
+      .movement-visual img{max-height:360px}
       .movement-card{min-height:auto}.movement-card:not(:last-child):after{display:none}
       .movement-card h1,.movement-card .subtitle{min-height:0}.movement-card h1{white-space:normal}
       .people-grid{grid-template-columns:1fr}
@@ -544,6 +560,8 @@
       .hero{padding:70px 0 72px}
       .hero-primary{font-size:clamp(3rem,15vw,5rem)}
       .movement-section{padding:76px 0}
+      .movement-visual{margin:22px 0 30px}
+      .movement-visual img{max-height:280px}
       .movement-card{padding:26px}
       .closing{padding-bottom:80px}
     }

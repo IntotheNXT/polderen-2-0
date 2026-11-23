@@ -57,14 +57,18 @@
     .direction-card p{margin:0}
     .metrics-title{font-weight:800;color:var(--ink);margin-top:26px}
     .closing-thought{margin-top:30px;padding:26px 28px;border-radius:18px;background:var(--ink);color:#fff;font-size:1.15rem;font-weight:800;max-width:920px}
-    .footer{padding:70px 0 90px;background:var(--bg)}
+    .source-cta{padding:54px 0 0;background:var(--bg)}
+    .source-cta-box{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:28px 30px;border-left:4px solid var(--accent);border-radius:0 18px 18px 0;background:#fff;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .source-cta-box p{margin:0;max-width:760px}
+    .source-cta-box strong{color:var(--ink)}
+    .footer{padding:34px 0 90px;background:var(--bg)}
     .footer-box{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px;border:1px solid var(--line);border-radius:20px;background:#fff}
     .footer-box p{margin:0}
     @media(max-width:820px){
       .step{grid-template-columns:1fr;gap:12px}
       .value-grid,.plusminus-grid,.directions-grid{grid-template-columns:1fr}
       .step-num{font-size:2.4rem}
-      .footer-box{align-items:flex-start;flex-direction:column}
+      .source-cta-box,.footer-box{align-items:flex-start;flex-direction:column}
     }
     @media(max-width:600px){
       .container{width:min(var(--max),calc(100% - 28px))}
@@ -300,6 +304,15 @@
             <div class="closing-thought">Bescherming door groeiende zelfstandigheid.<br>Zelfstandigheid door passende bescherming.</div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="source-cta">
+      <div class="container">
+        <div class="source-cta-box">
+          <p><strong>Gebaseerd op het zesstappen-Dilemmareconciliatieproces van Trompenaars Hampden-Turner Consulting.</strong><br>Meer weten over de toepassing op uw vraagstuk?</p>
+          <a class="button" href="mailto:phyllis@thtconsulting.com">Neem contact op</a>
+        </div>
       </div>
     </section>
 

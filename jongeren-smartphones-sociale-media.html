@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jongeren, smartphones en sociale media | Polderen 2.0</title>
+  <meta name="description" content="Een actueel maatschappelijk dilemma uitgewerkt aan de hand van de zes stappen van dilemma-reconciliatie.">
+  <style>
+    :root{
+      --bg:#f7f5ef;--paper:#fffdf8;--ink:#15202b;--muted:#5b6570;--line:#d9d5ca;
+      --accent:#d85b2a;--sage:#58655f;--max:1160px;--radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .container{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+    .site-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(247,245,239,.92);border-bottom:1px solid rgba(24,33,40,.08)}
+    .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{text-decoration:none;font-weight:800;letter-spacing:-.03em;font-size:1.2rem;white-space:nowrap}
+    .brand span{color:var(--accent)}
+    .back-link{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:650}
+    .back-link:hover{color:var(--ink)}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--ink);color:white!important;text-decoration:none;font-weight:750}
+    .hero{padding:92px 0 72px;background:radial-gradient(circle at 88% 15%,rgba(216,91,42,.11),transparent 26%),var(--bg)}
+    .eyebrow{font-size:.82rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(3rem,6.4vw,6.2rem);line-height:.96;letter-spacing:-.06em;max-width:1100px;margin-bottom:28px}
+    h2{font-size:clamp(2rem,3.3vw,3.3rem);line-height:1.08;letter-spacing:-.045em;margin-bottom:18px}
+    h3{font-size:1.32rem;line-height:1.2;margin-bottom:12px}
+    p{font-size:1.06rem;color:var(--muted);max-width:880px}
+    .lead{font-size:1.22rem;color:var(--ink);max-width:920px}
+    .dilemma-question{margin-top:30px;padding:24px 28px;border-left:4px solid var(--accent);background:rgba(255,255,255,.76);border-radius:0 16px 16px 0;font-weight:800;color:var(--ink);font-size:1.2rem;max-width:980px}
+    .method{padding:82px 0 96px;background:var(--paper);border-top:1px solid var(--line)}
+    .method-intro{max-width:880px;margin-bottom:36px}
+    .step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:32px;padding:46px 0;border-top:1px solid var(--line)}
+    .step:last-child{border-bottom:1px solid var(--line)}
+    .step-num{font-size:3.1rem;line-height:1;font-weight:850;letter-spacing:-.06em;color:var(--accent)}
+    .step-copy{max-width:920px}
+    .step-explainer{font-style:italic;color:var(--muted);margin-bottom:24px}
+    .value-grid,.plusminus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+    .value-card,.pm-card,.direction-card{padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.72)}
+    .value-card p,.pm-card p,.direction-card p{font-size:1rem;margin-bottom:0}
+    .pm-card ul,.work-questions,.metrics{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+    .pm-card li,.work-questions li,.metrics li{margin:8px 0}
+    .axis-box{padding:24px 26px;border-radius:18px;background:linear-gradient(135deg,#f5e5dc,#eaf0ed);margin:24px 0}
+    .axis-box p{margin-bottom:8px;color:var(--ink)}
+    .table-wrap{overflow-x:auto;margin:22px 0}
+    table{width:100%;border-collapse:collapse;background:#fff;min-width:640px}
+    th,td{padding:15px 16px;border:1px solid var(--line);vertical-align:top;text-align:left}
+    th{background:#f5f1e9;color:var(--ink)}
+    td{color:var(--muted)}
+    .quote{margin:24px 0;padding:20px 24px;border-left:4px solid #b9784f;background:#fff;font-weight:800;color:var(--ink)}
+    .directions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+    .direction-card p{margin:0}
+    .metrics-title{font-weight:800;color:var(--ink);margin-top:26px}
+    .closing-thought{margin-top:30px;padding:26px 28px;border-radius:18px;background:var(--ink);color:#fff;font-size:1.15rem;font-weight:800;max-width:920px}
+    .footer{padding:70px 0 90px;background:var(--bg)}
+    .footer-box{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px;border:1px solid var(--line);border-radius:20px;background:#fff}
+    .footer-box p{margin:0}
+    @media(max-width:820px){
+      .step{grid-template-columns:1fr;gap:12px}
+      .value-grid,.plusminus-grid,.directions-grid{grid-template-columns:1fr}
+      .step-num{font-size:2.4rem}
+      .footer-box{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:600px){
+      .container{width:min(var(--max),calc(100% - 28px))}
+      .hero{padding:68px 0 54px}
+      .nav{min-height:64px}
+      .back-link{font-size:.86rem}
+      .method{padding:62px 0 72px}
+      .step{padding:36px 0}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Polderen <span>2.0</span></a>
+      <a class="back-link" href="index.html#beweging">← Terug naar Zien · Verenigen · Verankeren</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Voorbeeld · dilemma-reconciliatie</div>
+        <h1>Jongeren, smartphones en sociale media</h1>
+        <p class="lead"><strong>Hoe beschermen we jongeren tegen de risico’s van smartphones en sociale media, terwijl we hen ook leren zelfstandig en volwaardig deel te nemen aan de digitale samenleving?</strong></p>
+
+        <p>In het maatschappelijke debat staan grofweg twee perspectieven tegenover elkaar.</p>
+        <p>Aan de ene kant staat <strong>bescherming en gezamenlijke verantwoordelijkheid</strong>. Smartphones en sociale media kunnen jongeren blootstellen aan sterke verleidingen, ongewenste beïnvloeding en schadelijke ervaringen. Ouders, scholen, overheid en technologiebedrijven hebben een verantwoordelijkheid om een veilige omgeving te creëren.</p>
+        <p>Aan de andere kant staat <strong>zelfstandigheid en digitale deelname</strong>. Digitale media zijn onderdeel van het leven van jongeren. Ze bieden toegang tot vrienden, informatie, creativiteit, inspiratie en nieuwe manieren om te leren en zichzelf te ontwikkelen. Jongeren moeten daarom ook leren er bewust en verantwoord mee om te gaan.</p>
+        <p>Een leeftijdsgrens kan onderdeel zijn van de oplossing. Het onderliggende dilemma gaat dieper:</p>
+        <div class="dilemma-question">Hoe kunnen bescherming en digitale zelfstandigheid elkaar versterken?</div>
+      </div>
+    </section>
+
+    <section class="method">
+      <div class="container">
+        <div class="method-intro">
+          <div class="eyebrow">De zes stappen</div>
+          <h2>Dilemma-reconciliatie in de praktijk</h2>
+        </div>
+
+        <article class="step">
+          <div class="step-num">1</div>
+          <div class="step-copy">
+            <h2>Identificeer het dilemma</h2>
+            <p class="step-explainer">Herken een terugkerende spanning tussen twee legitieme waarden. Bepaal wat er op het spel staat en wie deze spanning ervaart.</p>
+
+            <div class="value-grid">
+              <div class="value-card">
+                <h3>Bescherming en gezamenlijke verantwoordelijkheid</h3>
+                <p>Kinderen beschermen tegen schadelijke ervaringen en ongewenste beïnvloeding. Ouders en scholen ondersteunen met duidelijke afspraken. Technologiebedrijven verantwoordelijkheid laten dragen voor de inrichting van hun producten.</p>
+              </div>
+              <div class="value-card">
+                <h3>Zelfstandigheid en digitale deelname</h3>
+                <p>Jongeren ruimte geven om contacten te onderhouden, te leren, inspiratie op te doen en zichzelf te ontwikkelen. Hen leren bewuste keuzes te maken, beïnvloeding te herkennen, grenzen aan te geven en hulp te zoeken.</p>
+              </div>
+            </div>
+
+            <p>Het dilemma wordt dan:</p>
+            <div class="quote">Hoe kunnen we kinderen en jongeren beschermen tegen schadelijk digitaal gebruik, terwijl we hun vermogen ontwikkelen om zelfstandig, verantwoord en volwaardig aan de digitale samenleving deel te nemen?</div>
+            <p>Daarbij maakt het verschil of we spreken over een telefoon bezitten, bereikbaar zijn, sociale media gebruiken of blootgesteld worden aan specifieke platformfuncties. Voor ieder daarvan kan een andere aanpak passend zijn.</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-num">2</div>
+          <div class="step-copy">
+            <h2>Breng het dilemma in kaart</h2>
+            <p class="step-explainer">Zet de twee tegengestelde waarden op afzonderlijke assen. Door de tegenstelling in twee dimensies weer te geven, ontstaat ruimte om te onderzoeken hoe beide waarden gerealiseerd kunnen worden.</p>
+
+            <div class="axis-box">
+              <p><strong>Horizontaal:</strong> van weinig naar veel ruimte voor zelfstandigheid en digitale deelname.</p>
+              <p><strong>Verticaal:</strong> van weinig naar veel bescherming en gezamenlijke verantwoordelijkheid.</p>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Positie</th><th>Wat gebeurt er?</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Weinig bescherming, weinig zelfstandigheid</strong></td><td>Jongeren krijgen onvoldoende begeleiding én onvoldoende mogelijkheden om verantwoord te leren.</td></tr>
+                  <tr><td><strong>Veel bescherming, weinig zelfstandigheid</strong></td><td>Volwassenen bepalen en beperken. Jongeren krijgen weinig gelegenheid om verantwoordelijkheid te oefenen.</td></tr>
+                  <tr><td><strong>Veel zelfstandigheid, weinig bescherming</strong></td><td>Jongeren krijgen toegang, terwijl de verantwoordelijkheid voor risico’s grotendeels bij henzelf en hun ouders ligt.</td></tr>
+                  <tr><td><strong>Veel bescherming, veel zelfstandigheid</strong></td><td>Veilige omstandigheden maken geleidelijke zelfstandigheid mogelijk. Ervaringen van jongeren helpen de bescherming verder te verbeteren.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>De gewenste beweging is naar <strong>veel van beide</strong>. Bescherming en eigen regie moeten elkaar gaan versterken.</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-num">3</div>
+          <div class="step-copy">
+            <h2>Rek het dilemma op</h2>
+            <p class="step-explainer">Benoem de positieve en negatieve kanten van beide polen. Onderzoek wat iedere waarde bijdraagt en wat er gebeurt wanneer deze de overhand krijgt ten koste van haar tegenpool.</p>
+
+            <div class="plusminus-grid">
+              <div class="pm-card">
+                <h3>Bescherming en gezamenlijke verantwoordelijkheid</h3>
+                <p><strong>Wat deze waarde toevoegt</strong></p>
+                <ul>
+                  <li>beschermt jongeren tegen schadelijke ervaringen en beïnvloeding;</li>
+                  <li>geeft ouders en scholen steun en duidelijkheid;</li>
+                  <li>legt verantwoordelijkheid ook bij bedrijven en productontwerp;</li>
+                  <li>creëert een veilige omgeving waarin jongeren kunnen leren.</li>
+                </ul>
+                <p style="margin-top:18px"><strong>Wat er gebeurt wanneer bescherming de overhand krijgt</strong></p>
+                <ul>
+                  <li>volwassenen gaan steeds meer voor jongeren bepalen;</li>
+                  <li>één grens kan verschillen tussen kinderen, toepassingen en risico’s negeren;</li>
+                  <li>jongeren krijgen weinig ruimte om onder begeleiding verantwoordelijkheid te oefenen;</li>
+                  <li>bescherming kan afhankelijkheid in stand houden.</li>
+                </ul>
+              </div>
+
+              <div class="pm-card">
+                <h3>Zelfstandigheid en digitale deelname</h3>
+                <p><strong>Wat deze waarde toevoegt</strong></p>
+                <ul>
+                  <li>geeft jongeren toegang tot contact, informatie, creativiteit en inspiratie;</li>
+                  <li>helpt hen digitale vaardigheden en beoordelingsvermogen te ontwikkelen;</li>
+                  <li>geeft ruimte aan verschillen in ontwikkeling en behoeften;</li>
+                  <li>bereidt hen voor op deelname aan een digitale samenleving.</li>
+                </ul>
+                <p style="margin-top:18px"><strong>Wat er gebeurt wanneer zelfstandigheid de overhand krijgt</strong></p>
+                <ul>
+                  <li>jongeren krijgen verantwoordelijkheid voor risico’s waarvoor zij nog onvoldoende zijn toegerust;</li>
+                  <li>commerciële verleiding en productontwerp worden te gemakkelijk als gegeven beschouwd;</li>
+                  <li>verantwoordelijkheid komt vooral bij jongeren en ouders te liggen;</li>
+                  <li>‘ermee leren omgaan’ kan een reden worden om de omgeving zelf niet veiliger te maken.</li>
+                </ul>
+              </div>
+            </div>
+
+            <p><strong>Bescherming vraagt daarom om meer dan een leeftijd bij de ingang.</strong> Het gaat ook om productontwerp, commerciële prikkels, begeleiding, handhaving en gezamenlijke afspraken tussen ouders en scholen.</p>
+            <p><strong>Sterke eigen regie betekent meer dan vrije toegang.</strong> Jongeren leren bewust kiezen, beïnvloeding herkennen, grenzen stellen en verantwoordelijkheid nemen.</p>
+            <p>Dan wordt zichtbaar dat bescherming juist de omgeving kan creëren waarin zelfstandigheid kan groeien.</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-num">4</div>
+          <div class="step-copy">
+            <h2>Bedenk karikaturen voor de uitersten</h2>
+            <p class="step-explainer">Overdrijf bewust wat iedere waarde wordt wanneer de andere ontbreekt. Geef de uitersten herkenbare namen of beelden.</p>
+
+            <div class="plusminus-grid">
+              <div class="pm-card">
+                <h3>Eenzijdige bescherming</h3>
+                <div class="quote">“Als we toegang maar lang genoeg uitstellen, is het probleem opgelost.”</div>
+                <p>Eén leeftijdsgrens wordt het antwoord op uiteenlopende toepassingen en risico’s. Jongeren krijgen weinig gelegenheid om onder begeleiding te oefenen. De verantwoordelijkheid van bedrijven kan worden teruggebracht tot toegangscontrole.</p>
+              </div>
+              <div class="pm-card">
+                <h3>Eenzijdige zelfstandigheid</h3>
+                <div class="quote">“Jongeren moeten zelf leren omgaan met sociale media.”</div>
+                <p>Jongeren krijgen verantwoordelijkheid voor verleidingen en risico’s waarvoor zij nog onvoldoende zijn toegerust.</p>
+              </div>
+            </div>
+
+            <p>Een compromis zou vervolgens alleen zoeken naar een leeftijd ergens tussen beide posities.</p>
+            <p>Dilemma-reconciliatie stelt een andere vraag.</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-num">5</div>
+          <div class="step-copy">
+            <h2>Verenig het dilemma</h2>
+            <p class="step-explainer">Zoek naar oplossingen waarin de twee waarden elkaar versterken. De kernvraag is: <strong>Hoe bereiken we méér van X dóór Y, en méér van Y dóór X?</strong></p>
+
+            <div class="quote">Hoe kunnen we door betere bescherming meer verantwoorde zelfstandigheid mogelijk maken, en door groeiende zelfstandigheid betere bescherming organiseren?</div>
+
+            <p>Vijf werkvragen helpen om dat concreet te maken:</p>
+            <ol class="work-questions">
+              <li><strong>Welke veilige vormen van digitale deelname kunnen jongeren voorbereiden op ruimere toegang?</strong></li>
+              <li><strong>Welke functies vragen om een leeftijdsgrens, welke om ander ontwerp en welke om begeleiding?</strong></li>
+              <li><strong>Hoe kunnen gezamenlijke afspraken ouders helpen, met ruimte voor aantoonbaar noodzakelijke uitzonderingen?</strong></li>
+              <li><strong>Hoe kunnen bedrijven verdienen aan aantoonbare gebruikerswaarde en veilige deelname?</strong></li>
+              <li><strong>Hoe kunnen jongeren structureel bijdragen aan het ontwerpen en beoordelen van de maatregelen?</strong></li>
+            </ol>
+
+            <h3 style="margin-top:30px">Drie mogelijke reconciliatierichtingen</h3>
+            <div class="directions-grid">
+              <div class="direction-card">
+                <h3>Een begeleid groeipad</h3>
+                <p>Beschermde deelname biedt oefenruimte. Ervaringen en ontwikkeling helpen bepalen welke verdere ruimte verantwoord is.</p>
+              </div>
+              <div class="direction-card">
+                <h3>Veilig ontwerp als voorwaarde</h3>
+                <p>Digitale diensten worden zo ontworpen dat relevante bescherming al in het product zit. Daardoor kan waardevol gebruik eerder mogelijk worden.</p>
+              </div>
+              <div class="direction-card">
+                <h3>Gezamenlijke normen met gerichte uitzonderingen</h3>
+                <p>Ouders en scholen spreken gemeenschappelijke uitgangspunten af, met ruimte voor situaties waarin bereikbaarheid, toegankelijkheid of andere omstandigheden iets anders vragen.</p>
+              </div>
+            </div>
+            <p><strong>Dit zijn ontwerprichtingen die met jongeren, ouders, maatschappelijke partners en bedrijven getoetst moeten worden.</strong></p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-num">6</div>
+          <div class="step-copy">
+            <h2>Maak het concreet</h2>
+            <p class="step-explainer">Vertaal de reconciliatie naar waarneembaar gedrag en de acties die nodig zijn om dat gedrag blijvend te verankeren.</p>
+
+            <p>Een logische volgende stap is een afgebakende werksessie, gevolgd door een gezamenlijk praktijkexperiment.</p>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Actie</th><th>Betrokkenen</th><th>Concrete opbrengst</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Verzamel situaties waarin het huidige beleid knelt</strong></td><td>Jongeren, ouders, scholen en bedrijven</td><td>Praktijkgevallen waarin beide waarden duidelijk zichtbaar zijn</td></tr>
+                  <tr><td><strong>Maak per toepassing of functie een dilemmakaart</strong></td><td>Maatschappelijke partners, onderzoekers en bedrijven</td><td>Onderscheid tussen toegang, ontwerp, gebruik en begeleiding</td></tr>
+                  <tr><td><strong>Ontwerp één gezamenlijke aanpak</strong></td><td>Deelnemers met beslissingsbevoegdheid</td><td>Afspraken over grenzen, veilige functies, begeleiding en uitzonderingen</td></tr>
+                  <tr><td><strong>Beproef deze binnen bestaande wettelijke kaders</strong></td><td>Een beperkte groep scholen, gezinnen en aanbieders</td><td>Inzicht in werking, uitvoerbaarheid en onbedoelde effecten</td></tr>
+                  <tr><td><strong>Evalueer op vooraf afgesproken momenten</strong></td><td>Onafhankelijke evaluatoren én deelnemers</td><td>Onderbouwde besluiten over aanpassen of uitbreiden</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="metrics-title">Meet vervolgens vooruitgang op beide vlakken:</p>
+            <ul class="metrics">
+              <li>Neemt verantwoord zelfstandig gebruik toe, terwijl ongewenste blootstelling afneemt?</li>
+              <li>Worden gezamenlijke afspraken beter nageleefd, terwijl noodzakelijke uitzonderingen werkbaar blijven?</li>
+              <li>Ervaren jongeren meer zeggenschap én weten zij beter wanneer en hoe zij hulp kunnen vragen?</li>
+              <li>Kunnen bedrijven waardevolle diensten aanbieden met aantoonbare bescherming?</li>
+            </ul>
+
+            <div class="closing-thought">Bescherming door groeiende zelfstandigheid.<br>Zelfstandigheid door passende bescherming.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="footer">
+      <div class="container">
+        <div class="footer-box">
+          <p><strong>Terug naar de methode</strong><br>Lees hoe Zien, Verenigen en Verankeren samen de basis vormen van Polderen 2.0.</p>
+          <a class="button" href="index.html#beweging">Terug naar Hoe komen we verder?</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

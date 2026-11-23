@@ -19,7 +19,7 @@
     .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{text-decoration:none;font-weight:800;letter-spacing:-.03em;font-size:1.2rem;white-space:nowrap}
     .brand span{color:var(--accent)}
-    .back-link{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:650}
+    .back-link{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:650}.back-mobile{display:none}
     .back-link:hover{color:var(--ink)}
     .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--ink);color:white!important;text-decoration:none;font-weight:750}
     .hero{padding:92px 0 72px;background:radial-gradient(circle at 88% 15%,rgba(216,91,42,.11),transparent 26%),var(--bg)}
@@ -65,18 +65,54 @@
     .footer-box{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px;border:1px solid var(--line);border-radius:20px;background:#fff}
     .footer-box p{margin:0}
     @media(max-width:820px){
-      .step{grid-template-columns:1fr;gap:12px}
+      .step{grid-template-columns:1fr;gap:8px}
       .value-grid,.plusminus-grid,.directions-grid{grid-template-columns:1fr}
-      .step-num{font-size:2.4rem}
+      .step-num{font-size:1rem;letter-spacing:.08em}
       .source-cta-box,.footer-box{align-items:flex-start;flex-direction:column}
+      .source-cta-box .button,.footer-box .button{width:100%}
     }
     @media(max-width:600px){
       .container{width:min(var(--max),calc(100% - 28px))}
-      .hero{padding:68px 0 54px}
-      .nav{min-height:64px}
-      .back-link{font-size:.86rem}
-      .method{padding:62px 0 72px}
-      .step{padding:36px 0}
+      .nav{min-height:60px;gap:12px}
+      .brand{font-size:1.05rem}
+      .back-desktop{display:none}
+      .back-mobile{display:inline}
+      .back-link{font-size:.88rem;white-space:nowrap}
+      .hero{padding:48px 0 42px}
+      .eyebrow{font-size:.72rem;margin-bottom:12px}
+      h1{font-size:clamp(2.35rem,11.5vw,3.15rem);line-height:1.01;letter-spacing:-.05em;margin-bottom:22px}
+      h2{font-size:clamp(1.75rem,8vw,2.2rem);line-height:1.08;margin-bottom:14px}
+      h3{font-size:1.18rem}
+      p{font-size:1rem;line-height:1.58}
+      .lead{font-size:1.08rem}
+      .dilemma-question{margin-top:24px;padding:18px 18px 18px 20px;font-size:1.05rem;border-radius:0 12px 12px 0}
+      .case-visual{margin-top:28px;padding:6px;border-radius:16px}
+      .case-visual img{border-radius:10px}
+      .method{padding:52px 0 62px}
+      .method-intro{margin-bottom:24px}
+      .step{padding:32px 0;gap:6px}
+      .step-num{font-size:.78rem;color:var(--accent);font-weight:850}
+      .step-num::before{content:"STAP "}
+      .step-explainer{font-size:.95rem;margin-bottom:18px}
+      .value-grid,.plusminus-grid,.directions-grid{gap:12px;margin:18px 0}
+      .value-card,.pm-card,.direction-card{padding:18px;border-radius:14px}
+      .axis-box{padding:18px;border-radius:14px;margin:18px 0}
+      .quote{margin:18px 0;padding:16px 18px;font-size:1rem}
+      .work-questions,.metrics,.pm-card ul{padding-left:20px}
+      .work-questions li,.metrics li,.pm-card li{margin:9px 0}
+      .table-wrap{overflow:visible;margin:18px 0}
+      table{min-width:0;background:transparent}
+      table thead{display:none}
+      table,table tbody,table tr,table td{display:block;width:100%}
+      table tr{margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+      table td{border:0;border-bottom:1px solid var(--line);padding:14px 16px}
+      table td:last-child{border-bottom:0}
+      table td::before{content:attr(data-label);display:block;margin-bottom:4px;font-size:.72rem;line-height:1.2;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+      .closing-thought{padding:20px;border-radius:14px;font-size:1.05rem}
+      .source-cta{padding-top:38px}
+      .source-cta-box{gap:18px;padding:22px 20px;border-radius:0 14px 14px 0}
+      .footer{padding:24px 0 62px}
+      .footer-box{gap:18px;padding:22px 20px;border-radius:16px}
     }
   </style>
 </head>
@@ -84,7 +120,7 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="index.html">Polderen <span>2.0</span></a>
-      <a class="back-link" href="index.html#beweging">← Terug naar Zien · Verenigen · Verankeren</a>
+      <a class="back-link" href="index.html#beweging"><span class="back-desktop">← Terug naar Zien · Verenigen · Verankeren</span><span class="back-mobile">← Terug</span></a>
     </div>
   </header>
 
@@ -151,10 +187,10 @@
               <table>
                 <thead><tr><th>Positie</th><th>Wat gebeurt er?</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Weinig bescherming, weinig zelfstandigheid</strong></td><td>Jongeren krijgen onvoldoende begeleiding én onvoldoende mogelijkheden om verantwoord te leren.</td></tr>
-                  <tr><td><strong>Veel bescherming, weinig zelfstandigheid</strong></td><td>Volwassenen bepalen en beperken. Jongeren krijgen weinig gelegenheid om verantwoordelijkheid te oefenen.</td></tr>
-                  <tr><td><strong>Veel zelfstandigheid, weinig bescherming</strong></td><td>Jongeren krijgen toegang, terwijl de verantwoordelijkheid voor risico’s grotendeels bij henzelf en hun ouders ligt.</td></tr>
-                  <tr><td><strong>Veel bescherming, veel zelfstandigheid</strong></td><td>Veilige omstandigheden maken geleidelijke zelfstandigheid mogelijk. Ervaringen van jongeren helpen de bescherming verder te verbeteren.</td></tr>
+                  <tr><td data-label="Positie"><strong>Weinig bescherming, weinig zelfstandigheid</strong></td><td data-label="Wat gebeurt er?">Jongeren krijgen onvoldoende begeleiding én onvoldoende mogelijkheden om verantwoord te leren.</td></tr>
+                  <tr><td data-label="Positie"><strong>Veel bescherming, weinig zelfstandigheid</strong></td><td data-label="Wat gebeurt er?">Volwassenen bepalen en beperken. Jongeren krijgen weinig gelegenheid om verantwoordelijkheid te oefenen.</td></tr>
+                  <tr><td data-label="Positie"><strong>Veel zelfstandigheid, weinig bescherming</strong></td><td data-label="Wat gebeurt er?">Jongeren krijgen toegang, terwijl de verantwoordelijkheid voor risico’s grotendeels bij henzelf en hun ouders ligt.</td></tr>
+                  <tr><td data-label="Positie"><strong>Veel bescherming, veel zelfstandigheid</strong></td><td data-label="Wat gebeurt er?">Veilige omstandigheden maken geleidelijke zelfstandigheid mogelijk. Ervaringen van jongeren helpen de bescherming verder te verbeteren.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -284,11 +320,11 @@
               <table>
                 <thead><tr><th>Actie</th><th>Betrokkenen</th><th>Concrete opbrengst</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Verzamel situaties waarin het huidige beleid knelt</strong></td><td>Jongeren, ouders, scholen en bedrijven</td><td>Praktijkgevallen waarin beide waarden duidelijk zichtbaar zijn</td></tr>
-                  <tr><td><strong>Maak per toepassing of functie een dilemmakaart</strong></td><td>Maatschappelijke partners, onderzoekers en bedrijven</td><td>Onderscheid tussen toegang, ontwerp, gebruik en begeleiding</td></tr>
-                  <tr><td><strong>Ontwerp één gezamenlijke aanpak</strong></td><td>Deelnemers met beslissingsbevoegdheid</td><td>Afspraken over grenzen, veilige functies, begeleiding en uitzonderingen</td></tr>
-                  <tr><td><strong>Beproef deze binnen bestaande wettelijke kaders</strong></td><td>Een beperkte groep scholen, gezinnen en aanbieders</td><td>Inzicht in werking, uitvoerbaarheid en onbedoelde effecten</td></tr>
-                  <tr><td><strong>Evalueer op vooraf afgesproken momenten</strong></td><td>Onafhankelijke evaluatoren én deelnemers</td><td>Onderbouwde besluiten over aanpassen of uitbreiden</td></tr>
+                  <tr><td data-label="Actie"><strong>Verzamel situaties waarin het huidige beleid knelt</strong></td><td data-label="Betrokkenen">Jongeren, ouders, scholen en bedrijven</td><td data-label="Concrete opbrengst">Praktijkgevallen waarin beide waarden duidelijk zichtbaar zijn</td></tr>
+                  <tr><td data-label="Actie"><strong>Maak per toepassing of functie een dilemmakaart</strong></td><td data-label="Betrokkenen">Maatschappelijke partners, onderzoekers en bedrijven</td><td data-label="Concrete opbrengst">Onderscheid tussen toegang, ontwerp, gebruik en begeleiding</td></tr>
+                  <tr><td data-label="Actie"><strong>Ontwerp één gezamenlijke aanpak</strong></td><td data-label="Betrokkenen">Deelnemers met beslissingsbevoegdheid</td><td data-label="Concrete opbrengst">Afspraken over grenzen, veilige functies, begeleiding en uitzonderingen</td></tr>
+                  <tr><td data-label="Actie"><strong>Beproef deze binnen bestaande wettelijke kaders</strong></td><td data-label="Betrokkenen">Een beperkte groep scholen, gezinnen en aanbieders</td><td data-label="Concrete opbrengst">Inzicht in werking, uitvoerbaarheid en onbedoelde effecten</td></tr>
+                  <tr><td data-label="Actie"><strong>Evalueer op vooraf afgesproken momenten</strong></td><td data-label="Betrokkenen">Onafhankelijke evaluatoren én deelnemers</td><td data-label="Concrete opbrengst">Onderbouwde besluiten over aanpassen of uitbreiden</td></tr>
                 </tbody>
               </table>
             </div>

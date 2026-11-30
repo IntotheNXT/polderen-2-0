@@ -65,6 +65,11 @@
       color:var(--muted);
     }
     .nav-links a:hover{color:var(--ink)}
+    .lang-switch{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:.82rem;font-weight:800;letter-spacing:.04em}
+    .lang-switch strong{color:var(--ink)}
+    .lang-switch span{color:#a7aaa7;font-weight:500}
+    .lang-switch .lang-link{color:var(--muted)}
+    .lang-switch .lang-link:hover{color:var(--accent)}
     .button{
       display:inline-flex;
       align-items:center;
@@ -560,7 +565,7 @@
     .closing-box .button{background:white;color:var(--ink)!important;border-color:white}
     .email-link{color:#fff;text-underline-offset:4px}
     @media(max-width:980px){
-      .nav-links a:not(.button){display:none}
+      .nav-links a:not(.button):not(.lang-link){display:none}
       .hero-copy,.story{grid-template-columns:1fr;gap:32px}
       .movement{grid-template-columns:1fr}
       .movement-visual img{max-height:360px}
@@ -601,6 +606,7 @@
         <a href="#voor-wie">Voor wie</a>
         <a href="#overheid">Overheid</a>
         <a href="#wie">Initiatiefnemers</a>
+        <span class="lang-switch" aria-label="Taalkeuze"><strong>NL</strong><span>|</span><a class="lang-link" href="index-en.html" lang="en">EN</a></span>
         <a class="button" href="mailto:info@intothenxt.com?subject=Vraag%20n.a.v.%20polderen20.nl">Neem contact op</a>
       </nav>
     </div>

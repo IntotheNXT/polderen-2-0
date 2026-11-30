@@ -17,6 +17,12 @@
     .container{width:min(var(--max),calc(100% - 40px));margin:0 auto}
     .site-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(247,245,239,.92);border-bottom:1px solid rgba(24,33,40,.08)}
     .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .case-nav{display:flex;align-items:center;gap:18px}
+    .lang-switch{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:.82rem;font-weight:800;letter-spacing:.04em}
+    .lang-switch strong{color:var(--ink)}
+    .lang-switch span{color:#a7aaa7;font-weight:500}
+    .lang-switch a{text-decoration:none;color:var(--muted)}
+    .lang-switch a:hover{color:var(--accent)}
     .brand{text-decoration:none;font-weight:800;letter-spacing:-.03em;font-size:1.2rem;white-space:nowrap}
     .brand span{color:var(--accent)}
     .back-link{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:650}.back-mobile{display:none}
@@ -124,7 +130,7 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="index.html">Polderen <span>2.0</span></a>
-      <a class="back-link" href="index.html#beweging"><span class="back-desktop">← Terug naar Zien · Verenigen · Verankeren</span><span class="back-mobile">← Terug</span></a>
+      <div class="case-nav"><a class="back-link" href="index.html#beweging"><span class="back-desktop">← Terug naar Zien · Verenigen · Verankeren</span><span class="back-mobile">← Terug</span></a><span class="lang-switch" aria-label="Taalkeuze"><strong>NL</strong><span>|</span><a href="youth-smartphones-social-media.html" lang="en">EN</a></span></div>
     </div>
   </header>
 
